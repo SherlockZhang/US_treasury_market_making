@@ -35,6 +35,8 @@ To backtest the four CDF winners and the EWMA/KAMA winners from those files for 
 python run_six_models.py 2Y
 python run_six_models.py 5Y
 python run_six_models.py 10Y
+
+Add `--trend-source custom` to use the fixed EWMA and KAMA components in `averaged_trend_signals.py` instead of the searched winners (default `searched`). Custom runs write to `results/six_model_backtests/<product>_custom` by default.
 ```
 
 The script reads `cdf_`, `ewma_` and `kama_best_parameters.xlsx` from

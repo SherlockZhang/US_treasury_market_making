@@ -66,6 +66,23 @@ class SixModelLauncherTests(unittest.TestCase):
             self.assertEqual(set(dates), {expected_end})
             self.assertIn(expected_end, output.getvalue())
 
+    def test_custom_trend_source_uses_fixed_components(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(report, "save_plots"), redirect_stdout(StringIO()):
+                run_six_models.run("2Y", Path(directory), trend_source="custom")
+            summary = pd.read_csv(Path(directory) / "summary.csv")
+            self.assertEqual(len(summary), 12)
+            trends = summary.loc[summary["strategy"].isin(["EWMA", "KAMA"])]
+            self.assertEqual(len(trends), 4)
+            self.assertTrue(trends["parameters"].str.contains("position size=1").all())
+            for model in ("ewma", "kama"):
+                table = pd.read_csv(Path(directory) / f"{model}_best_parameters.csv")
+                self.assertEqual(set(table["selection_source"]), {"user specified"})
+
+    def test_unknown_trend_source_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "trend_source must be one of"):
+            run_six_models.run("2Y", Path("unused"), trend_source="grid")
+
     def test_missing_out_of_sample_prices_fails_before_writing(self):
         index = pd.to_datetime(["2025-12-30", "2025-12-31"])
         prices = {"2Y future": pd.Series([100.0, 101.0], index=index, name="2Y future")}

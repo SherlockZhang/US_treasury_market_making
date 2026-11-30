@@ -5,6 +5,7 @@ backtest does not import anything from the ``research`` folder.
 """
 
 from pathlib import Path
+from typing import Callable
 
 import matplotlib
 
@@ -185,15 +186,22 @@ def trend_frames(
     return frames, labels
 
 
+TrendSource = Callable[[pd.Timestamp, pd.Timestamp], tuple[dict[str, pd.DataFrame], dict[str, str]]]
+
+
 def build_frames(
     prices: pd.Series, winners: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp,
     instrument: str, target: float, position_cap: float | None,
-    ewma_winner: pd.Series, kama_winner: pd.Series, trend_position_size: int = 1,
+    ewma_winner: pd.Series | None, kama_winner: pd.Series | None, trend_position_size: int = 1,
+    custom_trends: TrendSource | None = None,
 ) -> tuple[dict[str, pd.DataFrame], dict[str, str]]:
     frames, labels = cdf_frames(prices, winners, start, end, instrument, target, position_cap)
-    trends, trend_labels = trend_frames(
-        prices, start, end, ewma_winner, kama_winner, trend_position_size
-    )
+    if custom_trends is not None:
+        trends, trend_labels = custom_trends(start, end)
+    else:
+        trends, trend_labels = trend_frames(
+            prices, start, end, ewma_winner, kama_winner, trend_position_size
+        )
     frames.update(trends)
     labels.update(trend_labels)
     for frame in frames.values():
@@ -228,7 +236,8 @@ def _save_annual(annual: list[dict], strategies: list[str], output: Path) -> Non
 def save_report(
     prices: pd.Series, winners: pd.DataFrame, output: Path, *,
     instrument: str, target: float, position_cap: float | None,
-    ewma_winner: pd.Series, kama_winner: pd.Series, trend_position_size: int = 1,
+    ewma_winner: pd.Series | None, kama_winner: pd.Series | None, trend_position_size: int = 1,
+    custom_trends: TrendSource | None = None,
 ) -> None:
     modes = set(zip(winners["volatility_scaling"], winners["rebalance_frequency"]))
     expected_modes = {(scaled, frequency) for scaled in (True, False) for frequency in FREQUENCIES}
@@ -243,7 +252,7 @@ def save_report(
     ):
         frames, labels = build_frames(
             prices, winners, start, end, instrument, target, position_cap,
-            ewma_winner, kama_winner, trend_position_size,
+            ewma_winner, kama_winner, trend_position_size, custom_trends,
         )
         annual = []
         for name, frame in frames.items():
