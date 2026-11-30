@@ -10,8 +10,8 @@ import numpy as np
 import pandas as pd
 from model_code.normal_cdf import NORMAL_CDF_SIGNAL_CUTOFF, calculate_normal_cdf_signal
 
-from backtest_2y_10y_spread_strategy import load_spread
-from backtest_5y_trend_strategy import (
+from run_backtest.backtest_2y_10y_spread_strategy import load_spread
+from run_backtest.backtest_5y_trend_strategy import (
     TARGET_ANNUALIZED_VOLATILITY,
     TRADING_DAYS_PER_YEAR,
     calculate_annual_statistics,

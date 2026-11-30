@@ -5,12 +5,10 @@ from unittest.mock import patch
 
 import pandas as pd
 
-import analyze_2y_all_rank_sum_six_models as comparison
-import analyze_2y_four_cdf_modes_cap3 as report
-import analyze_best_four_futures_strategies as reference
-import search_2y_cdf_rank_sum as ranking
-
-
+from research import analyze_2y_all_rank_sum_six_models as comparison
+from research import analyze_2y_four_cdf_modes_cap3 as report
+from analyse_code import analyze_best_four_futures_strategies as reference
+from training_model import search_2y_cdf_rank_sum as ranking
 class TwoYearAllRankSumComparisonTests(unittest.TestCase):
     def test_selected_parameters_and_report_metrics(self):
         prices = reference.cdf.load_single_future_prices(include_dbmf=False)[report.INSTRUMENT]

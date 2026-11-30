@@ -7,14 +7,12 @@ import numpy as np
 import pandas as pd
 
 import averaged_trend_signals as trends
-import analyze_2y_all_rank_sum_six_models as two_year_report
-import analyze_2y_four_cdf_modes_cap3 as report
-import analyze_5y_10y_all_rank_sum_six_models as other_reports
-import backtest_ewma_extreme_strategy as ewma
-import backtest_kama_extreme_strategy as kama
-import backtest_normal_cdf_signal as cdf
-
-
+from research import analyze_2y_all_rank_sum_six_models as two_year_report
+from research import analyze_2y_four_cdf_modes_cap3 as report
+from research import analyze_5y_10y_all_rank_sum_six_models as other_reports
+from run_backtest import backtest_ewma_extreme_strategy as ewma
+from run_backtest import backtest_kama_extreme_strategy as kama
+from run_backtest import backtest_normal_cdf_signal as cdf
 class AveragedTrendTests(unittest.TestCase):
     def setUp(self):
         dates = pd.bdate_range("2025-09-01", periods=130)

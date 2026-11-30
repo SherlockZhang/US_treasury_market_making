@@ -6,14 +6,12 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import analyze_2y_four_strategies_target_volatility as two_year
-import analyze_best_four_futures_strategies as comparison
-import analyze_best_scaled_cdf_futures_strategies as configurations
-import backtest_ewma_extreme_strategy as ewma
-import backtest_kama_extreme_strategy as kama
-import backtest_normal_cdf_signal as cdf
-
-
+from research import analyze_2y_four_strategies_target_volatility as two_year
+from analyse_code import analyze_best_four_futures_strategies as comparison
+from research import analyze_best_scaled_cdf_futures_strategies as configurations
+from run_backtest import backtest_ewma_extreme_strategy as ewma
+from run_backtest import backtest_kama_extreme_strategy as kama
+from run_backtest import backtest_normal_cdf_signal as cdf
 class TradingCostTests(unittest.TestCase):
     def test_turnover_reversal_and_year_boundary(self):
         index = pd.to_datetime([

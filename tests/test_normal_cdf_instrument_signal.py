@@ -5,9 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-import backtest_normal_cdf_signal as cdf
-
-
+from run_backtest import backtest_normal_cdf_signal as cdf
 class InstrumentSignalTests(unittest.TestCase):
     def test_formula_and_cutoff(self):
         returns = pd.Series([0.01, 0.02, 0.015, -0.003, -0.01, -0.02, -0.015])

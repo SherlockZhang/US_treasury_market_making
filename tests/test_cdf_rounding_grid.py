@@ -4,9 +4,9 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import search_cdf_custom_vol_daily_weekly as common
-import search_cdf_rounding_grid as search
+from analyse_code import analyze_best_four_futures_strategies as reference
+from training_model import search_cdf_custom_vol_daily_weekly as common
+from research import search_cdf_rounding_grid as search
 
 
 class CdfRoundingGridTests(unittest.TestCase):

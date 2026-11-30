@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-import backtest_normal_cdf_signal as normal_cdf
+from run_backtest import backtest_normal_cdf_signal as normal_cdf
 from model_code.kama import (
     DEFAULT_ER_LOOKBACK_DAYS,
     DEFAULT_FAST_N,

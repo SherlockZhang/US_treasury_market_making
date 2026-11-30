@@ -3,8 +3,8 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import search_best_four_win_ratio_grid as search
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import search_best_four_win_ratio_grid as search
 
 
 class WinRatioSelectionTests(unittest.TestCase):

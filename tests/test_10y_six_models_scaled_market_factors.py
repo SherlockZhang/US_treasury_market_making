@@ -5,9 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import analyze_10y_six_models_scaled_market_factors as analysis
-
-
+from research import analyze_10y_six_models_scaled_market_factors as analysis
 class TenYearSixModelsFactorTests(unittest.TestCase):
     def test_out_of_sample_comparison(self):
         with tempfile.TemporaryDirectory() as temp:

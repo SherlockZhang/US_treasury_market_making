@@ -3,9 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import backtest_normal_cdf_signal as cdf
-
-
+from run_backtest import backtest_normal_cdf_signal as cdf
 class InstrumentMarketProfileTests(unittest.TestCase):
     def test_profile_definitions(self):
         spec = cdf.MarketFactorSpec

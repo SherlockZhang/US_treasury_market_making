@@ -4,12 +4,10 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import backtest_ewma_extreme_strategy as ewma
-import backtest_kama_extreme_strategy as kama
-import search_ewma_kama_trading_cost_grid as search
-
-
+from analyse_code import analyze_best_four_futures_strategies as reference
+from run_backtest import backtest_ewma_extreme_strategy as ewma
+from run_backtest import backtest_kama_extreme_strategy as kama
+from training_model import search_ewma_kama_trading_cost_grid as search
 class CostAdjustedGridTests(unittest.TestCase):
     def test_parameter_space_matches_reference_grids(self):
         expected = {

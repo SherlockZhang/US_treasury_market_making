@@ -6,12 +6,10 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import analyze_10y_filtered_four_strategies_market_factors as report
-import analyze_10y_four_weekly_t64_rounding_0p5 as previous
-import analyze_best_four_futures_strategies as reference
-import analyze_selected_cdf_market_factor_comparison as factor_comparison
-
-
+from research import analyze_10y_filtered_four_strategies_market_factors as report
+from research import analyze_10y_four_weekly_t64_rounding_0p5 as previous
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import analyze_selected_cdf_market_factor_comparison as factor_comparison
 class FilteredTenYearFactorTests(unittest.TestCase):
     def test_scaled_factor_and_other_strategies(self):
         with tempfile.TemporaryDirectory() as temp:

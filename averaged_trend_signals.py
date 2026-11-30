@@ -5,11 +5,9 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-import backtest_ewma_extreme_strategy as ewma
-import backtest_kama_extreme_strategy as kama
-import backtest_normal_cdf_signal as cdf
-
-
+from run_backtest import backtest_ewma_extreme_strategy as ewma
+from run_backtest import backtest_kama_extreme_strategy as kama
+from run_backtest import backtest_normal_cdf_signal as cdf
 @dataclass(frozen=True)
 class EWMAComponent:
     instrument: str

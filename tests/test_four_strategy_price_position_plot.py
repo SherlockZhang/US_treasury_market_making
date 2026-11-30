@@ -4,9 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-
-
+from analyse_code import analyze_best_four_futures_strategies as reference
 class PricePositionPlotTests(unittest.TestCase):
     def test_signed_bar_heights_and_separate_price_axis(self):
         frame = pd.DataFrame(

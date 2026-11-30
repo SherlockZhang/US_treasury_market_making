@@ -6,10 +6,8 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import analyze_selected_cdf_market_factor_comparison as report
-import analyze_best_four_futures_strategies as reference
-
-
+from research import analyze_selected_cdf_market_factor_comparison as report
+from analyse_code import analyze_best_four_futures_strategies as reference
 class SelectedFactorComparisonTests(unittest.TestCase):
     def test_comparison_and_prior_unenhanced_reports(self):
         prior = {

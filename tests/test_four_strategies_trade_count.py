@@ -6,9 +6,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-
-
+from analyse_code import analyze_best_four_futures_strategies as reference
 class TradingVolumeReportTests(unittest.TestCase):
     def test_counts_boundaries_reversals_and_annual_pivots(self):
         dates = pd.to_datetime([

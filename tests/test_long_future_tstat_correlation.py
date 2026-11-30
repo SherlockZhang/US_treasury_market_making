@@ -3,9 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_long_future_tstat_correlation as analysis
-
-
+from research import analyze_long_future_tstat_correlation as analysis
 class LongFutureCorrelationTests(unittest.TestCase):
     def test_long_enters_at_first_close_and_pays_one_entry_cost(self):
         prices = pd.Series(

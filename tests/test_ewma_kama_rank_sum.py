@@ -4,9 +4,9 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import search_ewma_kama_rank_sum as search
-import search_ewma_kama_trading_cost_grid as previous
+from analyse_code import analyze_best_four_futures_strategies as reference
+from training_model import search_ewma_kama_rank_sum as search
+from training_model import search_ewma_kama_trading_cost_grid as previous
 from rank_search_metrics import METRICS, rank_metrics
 
 

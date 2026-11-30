@@ -5,15 +5,13 @@ from unittest.mock import patch
 
 import pandas as pd
 
-import analyze_2y_all_rank_sum_six_models as trends
-import analyze_2y_four_cdf_modes_cap3 as report
-import analyze_5y_10y_all_rank_sum_six_models as comparison
-import analyze_5y_10y_rank_sum_six_models as previous
-import analyze_best_four_futures_strategies as reference
-import search_5y_10y_cdf_rank_sum as search
-import search_cdf_custom_vol_daily_weekly as common
-
-
+from research import analyze_2y_all_rank_sum_six_models as trends
+from research import analyze_2y_four_cdf_modes_cap3 as report
+from research import analyze_5y_10y_all_rank_sum_six_models as comparison
+from research import analyze_5y_10y_rank_sum_six_models as previous
+from analyse_code import analyze_best_four_futures_strategies as reference
+from training_model import search_5y_10y_cdf_rank_sum as search
+from training_model import search_cdf_custom_vol_daily_weekly as common
 class FiveAndTenYearAllRankSumTests(unittest.TestCase):
     def test_selected_models_and_reports(self):
         source = reference.cdf.load_single_future_prices(include_dbmf=False)

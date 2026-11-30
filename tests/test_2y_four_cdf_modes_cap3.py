@@ -5,10 +5,8 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-import analyze_2y_four_cdf_modes_cap3 as report
-import analyze_best_four_futures_strategies as reference
-
-
+from research import analyze_2y_four_cdf_modes_cap3 as report
+from analyse_code import analyze_best_four_futures_strategies as reference
 class TwoYearCappedGridTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

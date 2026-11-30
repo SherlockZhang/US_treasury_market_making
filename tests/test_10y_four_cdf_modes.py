@@ -9,9 +9,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
 
-import analyze_10y_six_best_models_normal_grid as report
-import analyze_best_four_futures_strategies as reference
-import search_10y_cdf_rounding_0p5_daily_weekly as search
+from research import analyze_10y_six_best_models_normal_grid as report
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import search_10y_cdf_rounding_0p5_daily_weekly as search
 
 
 class TenYearFourCdfModesTests(unittest.TestCase):

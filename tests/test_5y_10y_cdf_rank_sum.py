@@ -4,12 +4,10 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import search_2y_cdf_rank_sum as ranking
-import search_5y_10y_cdf_rank_sum as search
-import search_cdf_custom_vol_daily_weekly as common
-
-
+from analyse_code import analyze_best_four_futures_strategies as reference
+from training_model import search_2y_cdf_rank_sum as ranking
+from training_model import search_5y_10y_cdf_rank_sum as search
+from training_model import search_cdf_custom_vol_daily_weekly as common
 class FiveAndTenYearRankSumTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

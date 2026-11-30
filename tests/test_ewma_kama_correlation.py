@@ -3,9 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_ewma_kama_correlation as analysis
-
-
+from research import analyze_ewma_kama_correlation as analysis
 class TrendCorrelationTests(unittest.TestCase):
     def setUp(self):
         index = pd.date_range("2026-01-01", periods=4)

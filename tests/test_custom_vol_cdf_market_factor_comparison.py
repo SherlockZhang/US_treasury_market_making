@@ -3,11 +3,9 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_best_cdf_market_factor_comparison as comparison
-import analyze_best_four_futures_strategies as reference
-import analyze_custom_vol_cdf_market_factor_comparison as custom
-
-
+from research import analyze_best_cdf_market_factor_comparison as comparison
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import analyze_custom_vol_cdf_market_factor_comparison as custom
 class CustomVolMarketFactorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

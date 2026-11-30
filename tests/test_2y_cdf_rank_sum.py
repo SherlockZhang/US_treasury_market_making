@@ -4,11 +4,9 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-import analyze_2y_four_cdf_modes_cap3 as capped
-import analyze_best_four_futures_strategies as reference
-import search_2y_cdf_rank_sum as search
-
-
+from research import analyze_2y_four_cdf_modes_cap3 as capped
+from analyse_code import analyze_best_four_futures_strategies as reference
+from training_model import search_2y_cdf_rank_sum as search
 class RankSumTests(unittest.TestCase):
     def test_equal_metric_ranks_and_winner_ties(self):
         grid = pd.DataFrame({

@@ -5,9 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import analyze_rank_sum_scaled_cdf_market_factors as analysis
-
-
+from research import analyze_rank_sum_scaled_cdf_market_factors as analysis
 class RankSumScaledMarketFactorTests(unittest.TestCase):
     def test_report_and_latest_baselines(self):
         expected = {

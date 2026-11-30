@@ -3,11 +3,9 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_best_both_cdf_futures_strategies as analysis
-import analyze_best_four_futures_strategies as reference
-import analyze_best_scaled_cdf_futures_strategies as previous
-
-
+from research import analyze_best_both_cdf_futures_strategies as analysis
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import analyze_best_scaled_cdf_futures_strategies as previous
 class BothCdfComparisonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

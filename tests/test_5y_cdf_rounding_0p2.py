@@ -3,9 +3,9 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import search_5y_cdf_rounding_0p2 as search
-import search_5y_scaled_cdf_rounding as scaled_search
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import search_5y_cdf_rounding_0p2 as search
+from research import search_5y_scaled_cdf_rounding as scaled_search
 
 
 class CdfRoundingComparisonTests(unittest.TestCase):

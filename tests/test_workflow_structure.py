@@ -17,14 +17,6 @@ ROOT = Path(__file__).resolve().parent.parent
 class WorkflowStructureTests(unittest.TestCase):
     def test_legacy_and_package_imports_share_modules(self):
         names = {
-            "backtest_normal_cdf_signal": "run_backtest.backtest_normal_cdf_signal",
-            "backtest_ewma_extreme_strategy": "run_backtest.backtest_ewma_extreme_strategy",
-            "backtest_kama_extreme_strategy": "run_backtest.backtest_kama_extreme_strategy",
-            "search_ewma_kama_rank_sum": "training_model.search_ewma_kama_rank_sum",
-            "search_ewma_kama_trading_cost_grid": "training_model.search_ewma_kama_trading_cost_grid",
-            "search_2y_cdf_rank_sum": "training_model.search_2y_cdf_rank_sum",
-            "search_5y_10y_cdf_rank_sum": "training_model.search_5y_10y_cdf_rank_sum",
-            "search_cdf_custom_vol_daily_weekly": "training_model.search_cdf_custom_vol_daily_weekly",
             "rank_search_metrics": "training_model.rank_search_metrics",
         }
         for legacy, current in names.items():
@@ -41,22 +33,21 @@ class WorkflowStructureTests(unittest.TestCase):
         for output in (cdf.PRESENTATION_OUTPUT_DIR, ewma.OUTPUT_DIR, kama.OUTPUT_DIR):
             self.assertEqual(output, ROOT / "presentation report")
 
-    def test_legacy_and_package_cli_help(self):
-        for legacy, current in (
-            ("backtest_normal_cdf_signal.py", "run_backtest.backtest_normal_cdf_signal"),
-            ("backtest_ewma_extreme_strategy.py", "run_backtest.backtest_ewma_extreme_strategy"),
-            ("backtest_kama_extreme_strategy.py", "run_backtest.backtest_kama_extreme_strategy"),
-            ("search_ewma_kama_trading_cost_grid.py", "training_model.search_ewma_kama_trading_cost_grid"),
-            ("search_cdf_custom_vol_daily_weekly.py", "training_model.search_cdf_custom_vol_daily_weekly"),
+    def test_package_cli_help(self):
+        for module in (
+            "run_backtest.backtest_normal_cdf_signal",
+            "run_backtest.backtest_ewma_extreme_strategy",
+            "run_backtest.backtest_kama_extreme_strategy",
+            "training_model.search_ewma_kama_trading_cost_grid",
+            "training_model.search_cdf_custom_vol_daily_weekly",
         ):
-            for arguments in ([legacy, "--help"], ["-m", current, "--help"]):
-                with self.subTest(arguments=arguments):
-                    result = subprocess.run(
-                        [sys.executable, *arguments],
-                        cwd=ROOT, capture_output=True, text=True, check=False,
-                    )
-                    self.assertEqual(result.returncode, 0, result.stderr)
-                    self.assertIn("usage:", result.stdout)
+            with self.subTest(module=module):
+                result = subprocess.run(
+                    [sys.executable, "-m", module, "--help"],
+                    cwd=ROOT, capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("usage:", result.stdout)
 
     def test_training_entry_point_saves_winners_for_each_product(self):
         rank = importlib.import_module("training_model.search_ewma_kama_rank_sum")
@@ -86,22 +77,6 @@ class WorkflowStructureTests(unittest.TestCase):
                 self.assertEqual(set(winners["instrument"]), set(previous.INSTRUMENTS))
                 self.assertTrue(winners["selected_best"].all())
 
-    def test_analysis_legacy_imports_share_relocated_modules(self):
-        used = importlib.import_module("analyse_code.analyze_best_four_futures_strategies")
-        self.assertIs(importlib.import_module("analyze_best_four_futures_strategies"), used)
-        self.assertEqual(used.RESULTS, ROOT / "results")
-        for path in (ROOT / "not_used").glob("analyze_*.py"):
-            legacy = (
-                "component_analysis.analyze_component_portfolio"
-                if path.stem == "analyze_component_portfolio"
-                else path.stem
-            )
-            with self.subTest(module=legacy):
-                self.assertIs(
-                    importlib.import_module(legacy),
-                    importlib.import_module(f"not_used.{path.stem}"),
-                )
-
     def test_workflow_imports_do_not_load_unrelated_analysis(self):
         code = """
 import importlib
@@ -111,7 +86,7 @@ for name in ("model_code", "training_model", "run_backtest"):
     package = importlib.import_module(name)
     for module in pkgutil.iter_modules(package.__path__, name + "."):
         importlib.import_module(module.name)
-unexpected = [name for name in sys.modules if name == "not_used" or name.startswith("not_used.")]
+unexpected = [name for name in sys.modules if name == "research" or name.startswith("research.")]
 if unexpected:
     raise SystemExit(f"Workflow imported unrelated analysis: {unexpected}")
 """
@@ -155,18 +130,15 @@ if unexpected:
             },
         }
         for name, paths in cases.items():
-            module = importlib.import_module(f"not_used.{name}")
+            module = importlib.import_module(f"research.{name}")
             for attribute, expected in paths.items():
                 with self.subTest(module=name, attribute=attribute):
                     self.assertEqual(getattr(module, attribute), expected)
 
     def test_relocated_analysis_cli_help(self):
         for arguments in (
-            ["analyze_2y_all_rank_sum_six_models.py", "--help"],
-            ["-m", "not_used.analyze_2y_all_rank_sum_six_models", "--help"],
-            ["analyze_future_data.py", "--help"],
-            ["component_analysis\\analyze_component_portfolio.py", "--help"],
-            ["-m", "not_used.analyze_component_portfolio", "--help"],
+            ["-m", "research.analyze_2y_all_rank_sum_six_models", "--help"],
+            ["-m", "research.analyze_component_portfolio", "--help"],
         ):
             with self.subTest(arguments=arguments):
                 result = subprocess.run(

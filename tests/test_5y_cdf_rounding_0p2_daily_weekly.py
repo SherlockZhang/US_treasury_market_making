@@ -2,9 +2,9 @@ import unittest
 
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import search_5y_cdf_rounding_0p2 as previous
-import search_5y_cdf_rounding_0p2_daily_weekly as search
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import search_5y_cdf_rounding_0p2 as previous
+from research import search_5y_cdf_rounding_0p2_daily_weekly as search
 
 
 class CdfDailyWeeklyGridTests(unittest.TestCase):

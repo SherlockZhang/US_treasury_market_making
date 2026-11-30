@@ -3,11 +3,9 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import analyze_best_scaled_cdf_futures_strategies as configs
-import analyze_four_strategies_custom_volatility as analysis
-
-
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import analyze_best_scaled_cdf_futures_strategies as configs
+from research import analyze_four_strategies_custom_volatility as analysis
 class CdfHalfRoundingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

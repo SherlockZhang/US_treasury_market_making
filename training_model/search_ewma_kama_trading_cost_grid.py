@@ -40,10 +40,14 @@ def parameter_space() -> pd.DataFrame:
     )
 
 
-def search(prices_by_instrument: dict[str, pd.Series]) -> dict[str, pd.DataFrame]:
+def search(
+    prices_by_instrument: dict[str, pd.Series],
+    models: tuple[str, ...] | None = None,
+) -> dict[str, pd.DataFrame]:
     """Run the configured parameter grids over the 2016-2025 training window."""
     grids = {}
-    for model, parameters in PARAMETERS.items():
+    selected = PARAMETERS if models is None else {model: PARAMETERS[model] for model in models}
+    for model, parameters in selected.items():
         rows = []
         for instrument, prices in prices_by_instrument.items():
             if instrument not in reference.cdf.TRADING_COST_RATIOS:

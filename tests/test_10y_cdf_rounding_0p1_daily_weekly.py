@@ -3,10 +3,10 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import search_10y_cdf_rounding_0p1_daily_weekly as search
-import search_10y_scaled_cdf_rounding as prior
-import search_5y_scaled_cdf_rounding as scaled_search
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import search_10y_cdf_rounding_0p1_daily_weekly as search
+from research import search_10y_scaled_cdf_rounding as prior
+from research import search_5y_scaled_cdf_rounding as scaled_search
 
 
 class TenYearCdfDailyWeeklyGridTests(unittest.TestCase):

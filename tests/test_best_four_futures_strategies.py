@@ -3,9 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_best_four_futures_strategies as analysis
-
-
+from analyse_code import analyze_best_four_futures_strategies as analysis
 class BestFourFuturesTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

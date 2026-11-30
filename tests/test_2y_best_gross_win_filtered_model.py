@@ -5,10 +5,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import analyze_2y_best_gross_win_filtered_model as report
-import analyze_best_four_futures_strategies as reference
-
-
+from research import analyze_2y_best_gross_win_filtered_model as report
+from analyse_code import analyze_best_four_futures_strategies as reference
 class BestGrossWinFilteredModelTests(unittest.TestCase):
     def test_selected_model_and_saved_report(self):
         winner = report.select_best()

@@ -6,11 +6,9 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import analyze_10y_four_weekly_t64_rounding_0p5 as report
-import analyze_2y_best_four_gross_win_filtered as baseline
-import analyze_best_four_futures_strategies as reference
-
-
+from research import analyze_10y_four_weekly_t64_rounding_0p5 as report
+from research import analyze_2y_best_four_gross_win_filtered as baseline
+from analyse_code import analyze_best_four_futures_strategies as reference
 class ThirdScaledCandidateReportTests(unittest.TestCase):
     def test_candidate_and_reports(self):
         candidate = report.selected_candidate()

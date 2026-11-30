@@ -3,10 +3,8 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_best_cdf_market_factor_comparison as comparison
-import analyze_best_four_futures_strategies as analysis
-
-
+from research import analyze_best_cdf_market_factor_comparison as comparison
+from analyse_code import analyze_best_four_futures_strategies as analysis
 class BestCdfMarketFactorComparisonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

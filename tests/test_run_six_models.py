@@ -10,7 +10,7 @@ from unittest.mock import patch
 import pandas as pd
 
 from analyse_code import analyze_best_four_futures_strategies as reference
-from not_used import analyze_2y_four_cdf_modes_cap3 as report
+from run_backtest import six_model_report as report
 import run_six_models
 
 
@@ -57,7 +57,7 @@ class SixModelLauncherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with (
                 patch.object(reference.cdf, "load_single_future_prices", return_value=prices),
-                patch.object(report.charts, "save_plots"),
+                patch.object(report, "save_plots"),
                 redirect_stdout(StringIO()) as output,
             ):
                 run_six_models.run("2Y", Path(directory))

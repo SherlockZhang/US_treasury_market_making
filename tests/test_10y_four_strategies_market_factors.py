@@ -3,11 +3,9 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_10y_four_strategies_market_factors as analysis
-import analyze_best_four_futures_strategies as reference
-import analyze_custom_vol_cdf_market_factor_comparison as factor_comparison
-
-
+from research import analyze_10y_four_strategies_market_factors as analysis
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import analyze_custom_vol_cdf_market_factor_comparison as factor_comparison
 class TenYearFourStrategyFactorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

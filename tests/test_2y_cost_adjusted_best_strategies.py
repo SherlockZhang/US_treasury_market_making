@@ -6,10 +6,8 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import analyze_2y_cost_adjusted_best_strategies as analysis
-import analyze_best_four_futures_strategies as reference
-
-
+from research import analyze_2y_cost_adjusted_best_strategies as analysis
+from analyse_code import analyze_best_four_futures_strategies as reference
 class BestTwoYearStrategiesTests(unittest.TestCase):
     def test_selected_training_sharpes_and_period_outputs(self):
         parameters, frequencies, sharpes = analysis.selected_parameters()

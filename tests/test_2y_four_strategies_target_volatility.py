@@ -3,10 +3,8 @@ import unittest
 import numpy as np
 import pandas as pd
 
-import analyze_2y_four_strategies_target_volatility as analysis
-import analyze_best_four_futures_strategies as reference
-
-
+from research import analyze_2y_four_strategies_target_volatility as analysis
+from analyse_code import analyze_best_four_futures_strategies as reference
 class TwoYearTargetVolatilityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

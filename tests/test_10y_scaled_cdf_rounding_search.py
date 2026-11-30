@@ -2,9 +2,9 @@ import unittest
 
 import pandas as pd
 
-import analyze_best_four_futures_strategies as reference
-import search_5y_scaled_cdf_rounding as common
-import search_10y_scaled_cdf_rounding as search
+from analyse_code import analyze_best_four_futures_strategies as reference
+from research import search_5y_scaled_cdf_rounding as common
+from research import search_10y_scaled_cdf_rounding as search
 
 
 class TenYearScaledCdfSearchTests(unittest.TestCase):

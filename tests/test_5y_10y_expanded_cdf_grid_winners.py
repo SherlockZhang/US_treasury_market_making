@@ -6,12 +6,10 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import analyze_2y_expanded_cdf_grid_winners as winners
-import analyze_5y_10y_expanded_cdf_grid_winners as analysis
-import analyze_best_four_futures_strategies as reference
-import search_cdf_custom_vol_daily_weekly as cdf_grid
-
-
+from research import analyze_2y_expanded_cdf_grid_winners as winners
+from research import analyze_5y_10y_expanded_cdf_grid_winners as analysis
+from analyse_code import analyze_best_four_futures_strategies as reference
+from training_model import search_cdf_custom_vol_daily_weekly as cdf_grid
 class FiveAndTenYearWinnersTests(unittest.TestCase):
     def test_selected_models_and_reports(self):
         prices = reference.cdf.load_single_future_prices(False)
