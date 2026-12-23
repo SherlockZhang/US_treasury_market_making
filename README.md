@@ -110,6 +110,64 @@ python -m run_backtest.backtest_kama_extreme_strategy
 `run_six_models.py` uses `run_backtest.six_model_report` to build the combined
 six-model report.
 
+## Generate t-stat position signals
+
+The portable `signal_generator` folder embeds the saved **scaled, weekly** CDF
+winner settings for each product. These are fixed snapshots and do not update
+automatically after training.
+
+```powershell
+python -m signal_generator.run_t_stat_model --product 5Y --data-start-date 2020-01-01 --data-end-date 2026-12-31 --start-date 2026-01-01
+python -m signal_generator.run_t_stat_model --product 2Y --source csv --input future_price.csv --output results/2y_positions.csv
+python -m signal_generator.run_t_stat_model --help
+```
+
+Bloomberg is the default source and requires an authorized Terminal and the
+Bloomberg Python SDK. Supply inclusive history dates for warm-up. Alternatively,
+select CSV explicitly; `--input` alone also selects CSV. There is no automatic
+fallback on Bloomberg errors. See `signal_generator/README.md` for setup.
+
+CSV input can be the repository's multi-product CSV, with each `<product> future`
+column immediately preceded by its date column, or a CSV with `date` and `price`
+columns. The output contains `date,position` and defaults to
+`results/t_stat_signals/<product>.csv`. Overrides include lookback, volatility
+target, scaling, rebalance frequency, rounding, and position cap.
+
+Provide sufficient prices before the requested start date for the lookback and
+volatility calculations. The model calculates over the full input history before
+filtering output dates; positions remain zero until a valid signal and rebalance.
+Weekly rebalancing is on Mondays, and the position shown for a date comes from
+the preceding trading session's target.
+
+The Python API accepts a `date`/`price` DataFrame and returns a position Series:
+
+```python
+from signal_generator.t_stat_model import generate_position_signals
+
+positions = generate_position_signals(prices, "2Y", start_date="2026-01-01")
+```
+
+Use `load_default_config` and `dataclasses.replace` to customize `TStatConfig`
+when calling the API. See `signal_generator/README.md` for standalone setup.
+
+## Generate EWMA position signals
+
+The portable generator also embeds the saved rank-sum EWMA winners: span N and
+extreme lookback M are (126, 5) for 2Y, (252, 5) for 5Y, and (20, 20) for 10Y.
+Position size is 1. These are fixed snapshots, not automatically updated by training.
+
+```powershell
+python -m signal_generator.run_EWMA_model --product 5Y --data-start-date 2020-01-01 --data-end-date 2026-12-31 --start-date 2026-01-01
+python -m signal_generator.run_EWMA_model --product 2Y --input future_price.csv --ewma-span 126 --extreme-lookback-days 5
+python -m signal_generator.run_EWMA_model --help
+```
+
+The Bloomberg/CSV source options and input formats match the t-stat runner.
+Output defaults to `results/ewma_signals/<product>.csv`. All supplied history
+is used before output-date filtering. Signals take effect on the next input
+date; opposite signals exit an existing position before a later entry.
+See `signal_generator/README.md` for configuration and Python API examples.
+
 ## Research scripts
 
 Run research scripts explicitly with package names:
