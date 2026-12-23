@@ -5,7 +5,7 @@ EWMA and KAMA come from one of two sources, chosen with --trend-source:
 
 * searched (default): the best-parameter workbooks, written by
   `python -m training_model.search_best_parameters`.
-* custom: the fixed two-component averages in averaged_trend_signals.py.
+* custom: the fixed two-component averages in model_code/averaged_EWMA_KAMA_signals.py.
 """
 
 import argparse
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import averaged_trend_signals as custom_trend
+from model_code import averaged_EWMA_KAMA_signals as custom_trend
 from analyse_code import analyze_best_four_futures_strategies as reference
 from run_backtest import six_model_report as report
 from run_backtest.cdf_2y import POSITION_CAP, TARGET
@@ -127,7 +127,7 @@ def main() -> None:
     parser.add_argument(
         "--trend-source", choices=TREND_SOURCES, default="searched",
         help="EWMA/KAMA source: 'searched' uses the best-parameter workbooks; "
-             "'custom' uses the fixed components in averaged_trend_signals.py (default: searched)",
+             "'custom' uses the fixed components in model_code/averaged_EWMA_KAMA_signals.py (default: searched)",
     )
     parser.add_argument(
         "--custom-position-size", type=int, default=1,

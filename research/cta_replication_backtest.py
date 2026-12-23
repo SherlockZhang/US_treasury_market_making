@@ -9,10 +9,10 @@ Compares estimators (OLS / ridge / bounded LS) x window lengths (30..120 days).
 
 Usage:
     pip install yfinance numpy pandas scipy matplotlib
-    python cta_replication_backtest.py                  # target = KMLM (rules-based CTA index ETF)
-    python cta_replication_backtest.py --target DBMF    # sanity check vs. actual DBMF (circular but informative)
-    python cta_replication_backtest.py --target my_sg_cta.csv   # CSV with columns: date, level (e.g. SG CTA Index)
-    python cta_replication_backtest.py --synthetic      # offline smoke test, no downloads
+    python -m research.cta_replication_backtest                  # target = KMLM (rules-based CTA index ETF)
+    python -m research.cta_replication_backtest --target DBMF    # sanity check vs. actual DBMF (circular but informative)
+    python -m research.cta_replication_backtest --target my_sg_cta.csv   # CSV with columns: date, level (e.g. SG CTA Index)
+    python -m research.cta_replication_backtest --synthetic      # offline smoke test, no downloads
 
 Caveats (read these):
   * Factors are unlevered ETFs (excess of BIL) as free proxies for futures. Futures-based

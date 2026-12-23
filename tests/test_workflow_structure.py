@@ -15,13 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class WorkflowStructureTests(unittest.TestCase):
-    def test_legacy_and_package_imports_share_modules(self):
-        names = {
-            "rank_search_metrics": "training_model.rank_search_metrics",
-        }
-        for legacy, current in names.items():
-            with self.subTest(module=legacy):
-                self.assertIs(importlib.import_module(legacy), importlib.import_module(current))
+    def test_rank_metrics_is_package_owned(self):
+        module = importlib.import_module("training_model.rank_search_metrics")
+        self.assertTrue(hasattr(module, "rank_metrics"))
+        self.assertFalse((ROOT / "rank_search_metrics.py").exists())
 
     def test_data_and_output_paths_remain_at_repository_root(self):
         cdf = importlib.import_module("run_backtest.backtest_normal_cdf_signal")

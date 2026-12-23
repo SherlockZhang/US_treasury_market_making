@@ -8,7 +8,7 @@ import pandas as pd
 
 from research import analyze_2y_four_cdf_modes_cap3 as report
 from analyse_code import analyze_best_four_futures_strategies as reference
-import averaged_trend_signals as averaged_trends
+from model_code import averaged_EWMA_KAMA_signals as averaged_trends
 from training_model import search_2y_cdf_rank_sum as cdf_rank
 from training_model import search_ewma_kama_rank_sum as trend_rank
 OUTPUT = (

@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-import averaged_trend_signals as trends
+from model_code import averaged_EWMA_KAMA_signals as trends
 from research import analyze_2y_all_rank_sum_six_models as two_year_report
 from research import analyze_2y_four_cdf_modes_cap3 as report
 from research import analyze_5y_10y_all_rank_sum_six_models as other_reports

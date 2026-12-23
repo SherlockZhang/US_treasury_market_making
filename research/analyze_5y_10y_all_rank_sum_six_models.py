@@ -5,7 +5,7 @@ import pandas as pd
 from research import analyze_2y_all_rank_sum_six_models as trend_selection
 from research import analyze_2y_four_cdf_modes_cap3 as report
 from analyse_code import analyze_best_four_futures_strategies as reference
-import averaged_trend_signals as averaged_trends
+from model_code import averaged_EWMA_KAMA_signals as averaged_trends
 from training_model import search_2y_cdf_rank_sum as ranking
 from training_model import search_5y_10y_cdf_rank_sum as search
 from training_model import search_cdf_custom_vol_daily_weekly as common

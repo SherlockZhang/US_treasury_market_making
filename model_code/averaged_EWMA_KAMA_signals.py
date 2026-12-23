@@ -8,6 +8,8 @@ import pandas as pd
 from run_backtest import backtest_ewma_extreme_strategy as ewma
 from run_backtest import backtest_kama_extreme_strategy as kama
 from run_backtest import backtest_normal_cdf_signal as cdf
+
+
 @dataclass(frozen=True)
 class EWMAComponent:
     instrument: str

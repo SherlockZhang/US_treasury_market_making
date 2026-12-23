@@ -8,7 +8,7 @@ import pandas as pd
 from research import analyze_2y_cost_adjusted_best_strategies as cost_grid
 from research import analyze_10y_six_best_models_normal_grid as charts
 from analyse_code import analyze_best_four_futures_strategies as reference
-import averaged_trend_signals as averaged_trends
+from model_code import averaged_EWMA_KAMA_signals as averaged_trends
 from run_backtest.cdf_2y import (
     FREQUENCIES,
     INSTRUMENT,
