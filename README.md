@@ -14,6 +14,20 @@ The package layout is:
 - `research`: older parameter searches and analysis reports. These scripts are not
   used by the main training or backtesting workflow.
 
+## Update futures prices
+
+With the Bloomberg Terminal running and its Python SDK installed (see
+`signal_generator/README.md`), fetch 2Y, 5Y, and 10Y daily prices:
+
+```powershell
+python update_future_prices.py --start-date 2020-01-01 --end-date 2026-12-23
+```
+
+The inclusive date range **replaces all existing price observations** in
+`future_price.csv`; data outside the range is not retained. The CSV column
+layout is preserved, and it is replaced only after all three downloads succeed.
+Use `--file <path>` to update a different existing CSV with the same layout.
+
 ## Train the models
 
 ### Search and save the winners

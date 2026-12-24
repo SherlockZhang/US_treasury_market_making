@@ -32,6 +32,8 @@ MODEL_COLORS = {
     "KAMA": "#176b37",
 }
 CHECKED_METRICS = ("sharpe_ratio", "max_drawdown_pct", "calmar_ratio")
+# Allow metric noise from small changes in the precision of source prices.
+TRAINING_METRIC_ATOL = 1e-6
 
 
 # Chart helpers ---------------------------------------------------------------
@@ -121,8 +123,12 @@ def save_plots(
 def _check_training(name: str, frame: pd.DataFrame, row: pd.Series) -> None:
     actual = reference.statistics(frame)
     for metric in CHECKED_METRICS:
-        if not np.isclose(actual[metric], row[metric], rtol=0, atol=1e-8):
-            raise ValueError(f"{name} training {metric} does not match its parameter grid.")
+        if not np.isclose(actual[metric], row[metric], rtol=0, atol=TRAINING_METRIC_ATOL):
+            raise ValueError(
+                f"{name} training {metric} does not match its parameter grid "
+                f"(actual: {actual[metric]}, saved: {row[metric]}). "
+                "Check the training prices and regenerate the best parameters if they changed."
+            )
 
 
 def cdf_frames(

@@ -18,6 +18,17 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class SixModelLauncherTests(unittest.TestCase):
+    def test_training_check_allows_rounding_noise_but_rejects_mismatches(self):
+        saved = pd.Series({"sharpe_ratio": 1.0, "max_drawdown_pct": -2.0, "calmar_ratio": 0.5})
+        actual = saved.to_dict()
+        actual["max_drawdown_pct"] -= 1.3e-7
+        with patch.object(reference, "statistics", return_value=actual):
+            report._check_training("model", pd.DataFrame(), saved)
+        actual["max_drawdown_pct"] -= 2e-6
+        with patch.object(reference, "statistics", return_value=actual):
+            with self.assertRaisesRegex(ValueError, "training max_drawdown_pct.*regenerate"):
+                report._check_training("model", pd.DataFrame(), saved)
+
     def test_cli_runs_six_models_for_each_product(self):
         prices = reference.cdf.load_single_future_prices(include_dbmf=False)
         with tempfile.TemporaryDirectory() as directory:
