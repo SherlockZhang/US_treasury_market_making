@@ -103,6 +103,38 @@ Provide sufficient prior history for both the EWMA and the held position. An
 extreme signal takes effect on the next input date. An opposite signal closes an
 existing position before a later signal can open a position in the other direction.
 
+## Daily trend workbook
+
+The daily runner uses the default 2Y T-stat, 5Y EWMA, and 10Y EWMA models.
+From this folder, run with Bloomberg (include enough history for model warm-up
+and position state):
+
+```powershell
+python run_daily_trend_signals.py
+```
+
+Bloomberg history starts on 2020-01-01 by default; override it with
+`--data-start-date YYYY-MM-DD`.
+
+Alternatively, supply one CSV containing all three product price columns:
+
+```powershell
+python run_daily_trend_signals.py --input prices.csv
+```
+
+Each model first writes its position CSV under `results/t_stat_signals/` or
+`results/ewma_signals/`. The runner then fills the Signal and Current Value
+columns of `results/trend_signal_daily.xlsx` and overwrites that workbook by
+default. The path is relative to the script's folder, regardless of the current
+working directory.
+Use `--output filled.xlsx` to save a separate copy instead. Signal is Long,
+Short, or Neutral according to the position's sign. For each product it uses
+the latest available position on or before yesterday and prints the observation date, which can be older
+over weekends, holidays, or if price data is stale. No workbook is saved if a
+model fails or has no eligible position. Use `--run-date YYYY-MM-DD` to
+reproduce an earlier run, and `--template`, `--output`, or `--results-dir` to
+change the paths.
+
 ## Python API
 
 ```python
